@@ -45,8 +45,7 @@ const fr = {
     ],
   },
   projets: {
-    title: "Projets",
-    sub: "Ce que j'ai codé à Epitech et chez moi.",
+    title: "Mes projets",
     schema: "Schéma du projet",
   },
   ctf: {
@@ -156,8 +155,7 @@ const en: Dict = {
     ],
   },
   projets: {
-    title: "Projects",
-    sub: "What I've built at Epitech and at home.",
+    title: "My projects",
     schema: "Diagram of the project",
   },
   ctf: {

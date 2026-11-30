@@ -97,7 +97,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <section className="section" id="projets" aria-labelledby="projets-titre">
           <Reveal className="section-head">
             <h2 id="projets-titre">{d.projets.title}</h2>
-            <p>{d.projets.sub}</p>
           </Reveal>
           <Reveal as="ul" className="projects">
             {projects.map(({ slug, meta }) => (
