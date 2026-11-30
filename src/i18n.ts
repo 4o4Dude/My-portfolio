@@ -24,7 +24,7 @@ const fr = {
   },
   parcours: {
     title: "Parcours",
-    sub: "Mes formations et mes postes, du plus récent au plus ancien.",
+    sub: "Où j'ai étudié et où j'ai travaillé.",
     facts: [
       ["Basé à", "Paris, Le Bourget"],
       ["Langues", "Français, anglais B1"],
@@ -35,7 +35,7 @@ const fr = {
     jobsTitle: "Expériences",
     education: [
       { title: "Mastère Expert en cybersécurité", where: "EPSI Paris", when: "2026 à 2028" },
-      { title: "MSc Pro, première année", where: "Epitech", when: "2025 à 2026" },
+      { title: "MSc Pro en informatique, première année", where: "Epitech", when: "2025 à 2026" },
       { title: "Licence Réseaux et Télécoms, option sécurité", where: "ESGIS", when: "2021 à 2024" },
     ],
     jobs: [
@@ -46,7 +46,7 @@ const fr = {
   },
   projets: {
     title: "Projets",
-    sub: "Des projets faits à Epitech et d'autres faits chez moi. Ouvre-en un pour voir comment il est construit.",
+    sub: "Ce que j'ai codé à Epitech et chez moi.",
     schema: "Schéma du projet",
   },
   ctf: {
@@ -135,7 +135,7 @@ const en: Dict = {
   },
   parcours: {
     title: "Background",
-    sub: "My education and jobs, most recent first.",
+    sub: "Where I studied and where I worked.",
     facts: [
       ["Based in", "Paris, Le Bourget"],
       ["Languages", "French, English B1"],
@@ -146,7 +146,7 @@ const en: Dict = {
     jobsTitle: "Experience",
     education: [
       { title: "Master's, cybersecurity expert", where: "EPSI Paris", when: "2026 to 2028" },
-      { title: "MSc Pro, first year", where: "Epitech", when: "2025 to 2026" },
+      { title: "MSc Pro in computer science, first year", where: "Epitech", when: "2025 to 2026" },
       { title: "Bachelor's in networks and telecoms, security track", where: "ESGIS", when: "2021 to 2024" },
     ],
     jobs: [
@@ -157,7 +157,7 @@ const en: Dict = {
   },
   projets: {
     title: "Projects",
-    sub: "Some I built at Epitech, some at home. Open one to see how it works.",
+    sub: "What I've built at Epitech and at home.",
     schema: "Diagram of the project",
   },
   ctf: {
