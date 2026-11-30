@@ -35,7 +35,7 @@ const fr = {
     jobsTitle: "Expériences",
     education: [
       { title: "Mastère Expert en cybersécurité", where: "EPSI Paris", when: "2026 à 2028" },
-      { title: "MSc Pro en informatique, première année", where: "Epitech", when: "2025 à 2026" },
+      { title: "MSc Pro, spécialité cybersécurité, première année", where: "Epitech", when: "2025 à 2026" },
       { title: "Licence Réseaux et Télécoms, option sécurité", where: "ESGIS", when: "2021 à 2024" },
     ],
     jobs: [
@@ -146,7 +146,7 @@ const en: Dict = {
     jobsTitle: "Experience",
     education: [
       { title: "Master's, cybersecurity expert", where: "EPSI Paris", when: "2026 to 2028" },
-      { title: "MSc Pro in computer science, first year", where: "Epitech", when: "2025 to 2026" },
+      { title: "MSc Pro, cybersecurity track, first year", where: "Epitech", when: "2025 to 2026" },
       { title: "Bachelor's in networks and telecoms, security track", where: "ESGIS", when: "2021 to 2024" },
     ],
     jobs: [
