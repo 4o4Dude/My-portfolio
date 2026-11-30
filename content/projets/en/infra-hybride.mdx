@@ -1,0 +1,43 @@
+export const meta = {
+  title: "Secure hybrid infrastructure",
+  short: "Hybrid infra",
+  summary: "Two Proxmox sites joined by a site-to-site VPN, deployed with Terraform and configured with Ansible.",
+  year: "2026",
+  context: "Epitech, T-NSA-810",
+  stack: ["Proxmox VE", "pfSense", "OpenVPN", "Terraform", "Ansible", "NetBox", "Fluent Bit", "Loki", "Grafana", "Nginx"],
+  image: "/img/nsa.png",
+  imageAlt: "Infrastructure diagram: two Proxmox sites joined by OpenVPN, with the VMs on each site",
+  order: 1,
+};
+
+## The brief
+
+We had to build an infrastructure across two sites, each with its own Proxmox hypervisor, and be able to rebuild it exactly. Terraform creates the machines and Ansible configures them, with no manual steps.
+
+## The architecture
+
+Each site has a pfSense with three interfaces: WAN, LAN and LAN-ADMIN. The two pfSense boxes are joined by a site-to-site VPN tunnel on a dedicated /30.
+
+| Network | CIDR | Site |
+|---|---|---|
+| LAN site 1 | `10.1.0.0/27` | Site 1 |
+| LAN-ADMIN site 1 | `10.1.0.32/28` | Site 1 |
+| LAN site 2 | `10.2.0.0/27` | Site 2 |
+| LAN-ADMIN site 2 | `10.2.0.32/28` | Site 2 |
+| Tunnel | `10.255.0.0/30` | Between sites |
+
+Site 1 handles log collection and monitoring: a log collector with Grafana, and an admin VM running Loki and NetBox. Site 2 hosts an internal Nginx website, reachable from the LAN only, and an SSH bastion protected by fail2ban.
+
+## What the automation does
+
+- Terraform creates the VMs on each Proxmox host with the `bpg/proxmox` provider, and registers them in NetBox with `e-breuninger/netbox`.
+- Ansible configures pfSense with `pfsensible.core`, then deploys Fluent Bit on every Linux VM to ship logs to Loki.
+- Secrets stay encrypted with `ansible-vault`.
+
+## Keeping track of addresses
+
+Terraform registers each VM in NetBox, with its address, as soon as it creates it. The address plan stays up to date without anyone filling it in.
+
+## The first diagram
+
+We drew this first diagram at the start of the project, before the architecture settled. It shows GitLab with Terraform, Ansible and the scripts, the two Proxmox sites and the OpenVPN link. [Open the first diagram full size](/img/nsa.png).

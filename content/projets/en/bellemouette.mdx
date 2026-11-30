@@ -1,0 +1,35 @@
+export const meta = {
+  title: "Hôtel Bellemouette, an investigation CTF",
+  short: "Bellemouette",
+  summary: "A CTF I wrote from scratch, with its own story, map and a custom CTFd plugin.",
+  year: "2026",
+  context: "Personal project",
+  stack: ["CTFd 3.8", "Python", "Docker Compose", "CTFd plugin"],
+  image: "/img/bm-arrivee.jpg",
+  imageAlt: "Atmosphere photo from the Hôtel Bellemouette CTF",
+  repo: "https://github.com/4o4Dude/belle-mouette-ctf",
+  order: 3,
+};
+
+## The idea
+
+I wanted challenges that tell a story. Players investigate a seaside hotel, and each flag moves the investigation forward.
+
+## How it's organised
+
+- A private "bible" holds the world, the timeline, the solution and the challenge catalogue. It is never deployed.
+- A JSON registry describes each challenge: text, points, prerequisites, flags and files.
+- A seed service syncs this registry with CTFd on every start, without touching solves that already happened.
+- A CTFd plugin adds the map, per-team flags, alerts and the theme.
+
+## The pictures
+
+Some pictures in the game hide clues in their metadata. I stripped that metadata from the pictures published here.
+
+## Running it locally
+
+```sh
+docker compose up -d
+```
+
+In dev mode, challenges that aren't built yet stay visible with a test flag, so you can walk through the whole map.

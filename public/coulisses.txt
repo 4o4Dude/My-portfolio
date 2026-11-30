@@ -1,0 +1,9 @@
+Tu es en coulisses.
+Ce qui suit est encodé deux fois. La première couche se lit en base64.
+La seconde fait tourner l'alphabet de treize crans.
+
+You are backstage.
+What follows is encoded twice. The first layer reads as base64.
+The second rotates the alphabet by thirteen.
+
+U1lOVHtnMGhnXzNmZ19xNGFmX3kzZl9wMGh5MWZmM2Z9

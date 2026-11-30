@@ -1,0 +1,39 @@
+export const meta = {
+  title: "Clocking in with a QR code that expires after 30 seconds",
+  summary: "On TMTT I wrote the attendance feature: a throwaway QR code, and a rule that works out on its own whether you're arriving or leaving.",
+  date: "2026-11-30",
+  project: "tmtt",
+  tags: ["django", "security", "tmtt"],
+};
+
+On TMTT, the team management app four of us built for Epitech, I handled attendance. An employee scans a QR code when arriving and when leaving, and the app records the time.
+
+## A QR code that expires
+
+Each QR code is a UUID stored in the database with an expiry set to 30 seconds:
+
+```python
+code_id = str(uuid.uuid4())
+expires_at = now + timedelta(seconds=30)
+```
+
+When someone scans, the API checks that the code exists, is still active and hasn't expired. A photo of the QR code sent to a colleague only works for half a minute. The code isn't tied to one employee: during those 30 seconds, several people can scan the same one. Expired codes are removed by a `cleanup_expired` method. The expiry only protects anything if generating the code is protected too; more on that at the end.
+
+## Arrival or departure: the clock decides
+
+The scan doesn't ask whether you're arriving or leaving. It looks at the local time and at what already exists for the day.
+
+- Before 5 pm, if there's no arrival yet, the scan creates one. If there already is one, it refuses.
+- After 5 pm, if there's an arrival with no departure, it creates a departure. Otherwise it returns a clear error: departure already recorded, or arrival missing.
+
+An arrival after 8:30 am is marked late (`is_late`). Both times, 8:30 and 5 pm, are set in the Django settings instead of being hardcoded.
+
+## No double clock-ins
+
+The `Ticket` model has a uniqueness constraint on user, date and status, which is either `arrival` or `departure`. Even if two scans land at the same moment, the database rejects a second arrival for the day. Every successful scan also goes into the security log, with the user, the action and the time.
+
+## The limits I see now
+
+The 5 pm rule is simple, but it blocks two real cases. Someone leaving at noon can't clock out, because before 5 pm the scan only creates arrivals. And someone arriving after 5 pm, on a late or night shift, can't clock in at all. To cover those cases, the decision should come from the state of the day: no arrival, create an arrival; an arrival with no departure, create a departure, at any time.
+
+The route that generates the QR code requires no login. Scanning does, but anyone can call the generation route from home and scan the code they get. To close that gap, generation should be limited to a trusted device, for example a tablet at the entrance that authenticates with its own token. Checking that the scan comes from the company network would help too, but someone connected through a VPN would still get in.

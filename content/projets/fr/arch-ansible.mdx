@@ -1,0 +1,26 @@
+export const meta = {
+  title: "arch-ansible, mon poste en une commande",
+  short: "arch-ansible",
+  summary: "Mon bureau Arch Linux et Hyprland réinstallé sur n'importe quelle machine, à distance par SSH, avec Ansible.",
+  year: "2026",
+  context: "Projet perso",
+  stack: ["Ansible", "Arch Linux", "Hyprland", "Quickshell", "SSH"],
+  repo: "https://github.com/4o4Dude/arch-ansible",
+  order: 6,
+};
+
+## Pourquoi
+
+Réinstaller un poste à la main, c'est une journée perdue et toujours un réglage oublié.
+
+## Comment ça marche
+
+Un playbook Ansible prend une Arch minimale joignable en SSH et la transforme en mon environnement complet : paquets, dotfiles, configuration système, services et bureau Hyprland avec ma barre Quickshell.
+
+- Le matériel est détecté automatiquement : Intel, AMD, NVIDIA, machine virtuelle ou portable.
+- Chaque étape a son tag (`base`, `paquets`, `dotfiles`, `systeme`, `services`, `bureau`) pour la rejouer seule.
+- `--check --diff` montre ce qui changerait sans rien toucher.
+
+```sh
+ansible-playbook site.yml -K
+```

@@ -1,0 +1,26 @@
+export const meta = {
+  title: "arch-ansible, my workstation in one command",
+  short: "arch-ansible",
+  summary: "My Arch Linux and Hyprland desktop, reinstalled on any machine over SSH with Ansible.",
+  year: "2026",
+  context: "Personal project",
+  stack: ["Ansible", "Arch Linux", "Hyprland", "Quickshell", "SSH"],
+  repo: "https://github.com/4o4Dude/arch-ansible",
+  order: 6,
+};
+
+## Why
+
+Reinstalling a machine by hand takes a whole day, and there's always a setting you forget.
+
+## How it works
+
+An Ansible playbook takes a minimal Arch install reachable over SSH and turns it into my full setup: packages, dotfiles, system configuration, services and the Hyprland desktop with my Quickshell bar.
+
+- The hardware is detected automatically: Intel, AMD, NVIDIA, virtual machine or laptop.
+- Each step has its own tag (`base`, `paquets`, `dotfiles`, `systeme`, `services`, `bureau`) so it can be replayed on its own.
+- `--check --diff` shows what would change without touching anything.
+
+```sh
+ansible-playbook site.yml -K
+```

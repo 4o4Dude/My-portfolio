@@ -1,0 +1,33 @@
+export const meta = {
+  title: "TMTT, gestion d'équipes et pointage",
+  short: "TMTT",
+  summary: "Une application web pour gérer des équipes et suivre leurs heures de présence, avec six rôles d'accès.",
+  year: "2025",
+  context: "Epitech, T-DEV-700",
+  stack: ["Django REST", "React", "JWT", "Docker", "GitHub Actions"],
+  image: "/img/tmtt.png",
+  imageAlt: "Diagramme de classes de TMTT : utilisateurs, tickets de pointage, équipes, managers et administrateurs",
+  order: 2,
+};
+
+## Le sujet
+
+Team Management & Time Tracking : une application pour créer des équipes, y affecter des gens et enregistrer leurs arrivées et départs. Projet en équipe de quatre, Team Titans.
+
+## Comment c'est construit
+
+- Une API Django REST, un front React, le tout lancé avec Docker Compose en dev et en prod.
+- L'accès repose sur une matrice RACI à six rôles : chaque action de l'API vérifie qui a le droit de la faire.
+- L'authentification passe par des JWT avec rotation des tokens.
+
+## La sécurité
+
+Le projet suit l'OWASP Top 10 : protection contre la force brute, le XSS et l'injection SQL. La CI GitHub Actions lance les tests et un scan de sécurité à chaque push.
+
+## Le modèle
+
+Un utilisateur pointe avec un ticket (date, heure, arrivée ou départ). Un manager ajoute ou retire des membres de son équipe et consulte l'historique. Un administrateur crée les comptes en masse depuis un CSV, attribue les rôles et gère les équipes.
+
+## Le diagramme de classes
+
+![Diagramme de classes d'origine de TMTT : Users, Ticket, Teams, Managers et Admin](/img/tmtt.png)

@@ -1,0 +1,33 @@
+export const meta = {
+  title: "TMTT, team management and time tracking",
+  short: "TMTT",
+  summary: "A web app to manage teams and track attendance, with six access roles.",
+  year: "2025",
+  context: "Epitech, T-DEV-700",
+  stack: ["Django REST", "React", "JWT", "Docker", "GitHub Actions"],
+  image: "/img/tmtt.png",
+  imageAlt: "TMTT class diagram: users, attendance tickets, teams, managers and admins",
+  order: 2,
+};
+
+## The brief
+
+Team Management & Time Tracking: an app to create teams, assign people to them and record when they arrive and leave. A four-person project, team Titans.
+
+## How it's built
+
+- A Django REST API and a React front end, both run with Docker Compose in development and production.
+- Access is based on a RACI matrix with six roles: every API action checks who is allowed to do it.
+- Authentication uses JWTs with token rotation.
+
+## Security
+
+The project follows the OWASP Top 10: protection against brute force, XSS and SQL injection. GitHub Actions runs the tests and a security scan on every push.
+
+## The model
+
+A user clocks in with a ticket (date, time, arrival or departure). A manager adds or removes members of their team and checks the history. An admin creates accounts in bulk from a CSV file, assigns roles and manages teams.
+
+## The class diagram
+
+![Original TMTT class diagram: Users, Ticket, Teams, Managers and Admin](/img/tmtt.png)

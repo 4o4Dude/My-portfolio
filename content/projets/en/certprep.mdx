@@ -1,0 +1,26 @@
+export const meta = {
+  title: "CertPrep, practice for the AWS Cloud Practitioner",
+  short: "CertPrep",
+  summary: "A local practice exam platform: over 1,100 questions in French and English, with a timer and history.",
+  year: "2026",
+  context: "Personal project",
+  stack: ["Node.js", "Express", "SQLite", "HTML", "Docker"],
+  repo: "https://github.com/4o4Dude/Aws-Cloud-Practitioner---Quizz-Platform",
+  order: 4,
+};
+
+## Why
+
+To prepare for the AWS Certified Cloud Practitioner exam (CLF-C02) under real exam conditions, I built my own tool.
+
+## What it does
+
+- Over 1,100 questions across 23 sets, in English and French.
+- A timer that scales with the length of the session.
+- Multiple-answer questions, flagging, and keyboard navigation: `1` to `5` to answer, `N` and `P` to move, `F` to flag.
+- A full review after each session, filtered by wrong, flagged or skipped answers.
+- A history stored in SQLite: score, mode, language, duration.
+
+## How it's built
+
+An Express server reads the exam sets, written in Markdown, splits them into questions and serves them through a REST API. The front end is a single HTML page. Everything fits in one Docker container.

@@ -1,0 +1,37 @@
+export const meta = {
+  title: "Ce qu'une photo révèle dans ses métadonnées",
+  summary: "Une photo emporte souvent le modèle du téléphone, le logiciel utilisé et les coordonnées GPS. Je m'en sers dans mon CTF, et je les retire avant de publier.",
+  date: "2026-10-12",
+  project: "bellemouette",
+  tags: ["osint", "ctf", "vie privée"],
+};
+
+Quand on prend une photo avec un téléphone, le fichier JPEG contient un bloc EXIF en plus de l'image : la marque et le modèle de l'appareil, la date, les réglages de prise de vue, le logiciel qui a enregistré ou retouché le fichier, et souvent la position GPS.
+
+## Lire les métadonnées
+
+`exiftool` affiche tout :
+
+```sh
+exiftool photo.jpg
+exiftool -gps:all photo.jpg    # seulement la position
+```
+
+Avec la localisation activée, la deuxième commande donne une latitude et une longitude. Collées dans une carte, elles montrent l'endroit où la photo a été prise, souvent à quelques mètres près.
+
+## Dans mon CTF
+
+Dans [Hôtel Bellemouette](/fr/projets/bellemouette), certaines photos du jeu cachent des indices dans leurs métadonnées. Pour les trouver, il faut ouvrir le fichier avec un outil comme `exiftool`. Je ne donne pas les réponses ici, pour que le jeu reste jouable.
+
+## Les retirer avant de publier
+
+Ces mêmes photos apparaissent sur ce site. Avant de les mettre en ligne, j'ai effacé leurs métadonnées, puis vérifié qu'il ne restait rien :
+
+```sh
+exiftool -all= -overwrite_original photo.jpg
+exiftool -a -u -G1 photo.jpg    # liste tout ce qui reste, groupe par groupe
+```
+
+Après le nettoyage, la deuxième commande ne doit plus montrer que les informations du fichier lui-même : taille, dimensions, encodage. Si un groupe EXIF ou GPS apparaît encore, le nettoyage n'a pas tout pris.
+
+Les réseaux sociaux retirent en général ces données à l'envoi. Un site perso ou un dépôt Git publie le fichier tel quel.

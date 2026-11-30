@@ -1,0 +1,52 @@
+export const meta = {
+  title: "Two sites, one tunnel: the T-NSA-810 address plan",
+  summary: "How we split the networks of two Proxmox sites before creating the first VM, and what it changes when writing firewall rules.",
+  date: "2026-07-02",
+  project: "infra-hybride",
+  tags: ["networking", "pfsense", "vpn"],
+};
+
+On T-NSA-810 we had to connect two Proxmox sites through a VPN. Before creating a single VM, we settled the address plan, so we wouldn't have to redo it once the machines and firewall rules were in.
+
+## The site is in the address
+
+Every address on site 1 starts with `10.1.`, every address on site 2 with `10.2.`. When you read an address in a log or a rule, you know straight away which side of the tunnel it's on.
+
+Each site has two networks behind its pfSense:
+
+| Network | CIDR | Gateway | Use |
+|---|---|---|---|
+| LAN site 1 | `10.1.0.0/27` | `10.1.0.1` | services |
+| LAN-ADMIN site 1 | `10.1.0.32/28` | `10.1.0.33` | administration |
+| LAN site 2 | `10.2.0.0/27` | `10.2.0.1` | services |
+| LAN-ADMIN site 2 | `10.2.0.32/28` | `10.2.0.33` | administration |
+| Tunnel | `10.255.0.0/30` | | between the two pfSense boxes |
+
+A /27 leaves 30 usable addresses, a /28 leaves 14. The gateway is always the first address of the network: `.1` on the LAN, `.33` on the LAN-ADMIN.
+
+## What sits where
+
+| Machine | Address | Role |
+|---|---|---|
+| rsyslog-s1 | `10.1.0.2` | log collection, Grafana |
+| services-s1 | `10.1.0.34` | Loki, NetBox |
+| nginx-s2 | `10.2.0.2` | internal website |
+| bastion-s2 | `10.2.0.34` | SSH bastion with fail2ban |
+
+Service machines live on the LAN, admin tools on the LAN-ADMIN. The bastion is the only SSH entry point into administration.
+
+## The tunnel on a /30
+
+The two pfSense boxes are joined by a site-to-site OpenVPN tunnel. The site 1 pfSense is the server, the site 2 one is the client. The tunnel uses `10.255.0.0/30`: two usable addresses, one per end, and a `10.255.` prefix that can't be mistaken for either site.
+
+## What a rule looks like
+
+To let the site 2 bastion reach site 1 administration, the rule fits on one line:
+
+```text
+source 10.2.0.34/32   destination 10.1.0.32/28   port 22
+```
+
+The source is the bastion alone, as a /32. Writing `10.2.0.32/28` as the source would give every machine on the site 2 LAN-ADMIN the same access, not just the bastion.
+
+NetBox, fed by Terraform, keeps track of every address handed out: when we add a VM, its address shows up there without anyone typing it in.

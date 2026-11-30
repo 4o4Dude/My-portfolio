@@ -1,0 +1,37 @@
+export const meta = {
+  title: "What a photo gives away in its metadata",
+  summary: "A photo often carries the phone model, the software used and GPS coordinates. I use that in my CTF, and I strip it before publishing.",
+  date: "2026-10-12",
+  project: "bellemouette",
+  tags: ["osint", "ctf", "privacy"],
+};
+
+When you take a photo with a phone, the JPEG file holds an EXIF block on top of the image: the camera make and model, the date, the shooting settings, the software that saved or edited the file, and often the GPS position.
+
+## Reading the metadata
+
+`exiftool` shows everything:
+
+```sh
+exiftool photo.jpg
+exiftool -gps:all photo.jpg    # position only
+```
+
+With location turned on, the second command gives a latitude and longitude. Pasted into a map, they show where the photo was taken, often to within a few metres.
+
+## In my CTF
+
+In [Hôtel Bellemouette](/en/projets/bellemouette), some pictures in the game hide clues in their metadata. To find them, you have to open the file with a tool like `exiftool`. I'm not giving the answers here, so the game stays playable.
+
+## Stripping it before publishing
+
+Those same pictures appear on this site. Before putting them online, I wiped their metadata, then checked that nothing was left:
+
+```sh
+exiftool -all= -overwrite_original photo.jpg
+exiftool -a -u -G1 photo.jpg    # lists everything left, group by group
+```
+
+After cleaning, the second command should only show information about the file itself: size, dimensions, encoding. If an EXIF or GPS group still shows up, the cleanup missed something.
+
+Social networks usually strip this data on upload. A personal site or a Git repository publishes the file as is.

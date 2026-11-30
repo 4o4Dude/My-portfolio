@@ -1,0 +1,52 @@
+export const meta = {
+  title: "Deux sites, un tunnel : le plan d'adressage de T-NSA-810",
+  summary: "Comment on a découpé les réseaux de deux sites Proxmox avant de créer la première VM, et ce que ça change pour écrire les règles de pare-feu.",
+  date: "2026-07-02",
+  project: "infra-hybride",
+  tags: ["réseau", "pfsense", "vpn"],
+};
+
+Sur T-NSA-810, on devait relier deux sites Proxmox par un VPN. Avant de créer la moindre VM, on a fixé le plan d'adressage, pour ne pas avoir à le refaire une fois les machines et les règles de pare-feu en place.
+
+## Le site se lit dans l'adresse
+
+Toutes les adresses du site 1 commencent par `10.1.`, toutes celles du site 2 par `10.2.`. En lisant une adresse dans un log ou une règle, on sait tout de suite de quel côté du tunnel elle se trouve.
+
+Chaque site a deux réseaux derrière son pfSense :
+
+| Réseau | CIDR | Passerelle | Usage |
+|---|---|---|---|
+| LAN site 1 | `10.1.0.0/27` | `10.1.0.1` | services |
+| LAN-ADMIN site 1 | `10.1.0.32/28` | `10.1.0.33` | administration |
+| LAN site 2 | `10.2.0.0/27` | `10.2.0.1` | services |
+| LAN-ADMIN site 2 | `10.2.0.32/28` | `10.2.0.33` | administration |
+| Tunnel | `10.255.0.0/30` | | entre les deux pfSense |
+
+Un /27 laisse 30 adresses utilisables, un /28 en laisse 14. La passerelle est toujours la première adresse du réseau : `.1` pour le LAN, `.33` pour le LAN-ADMIN.
+
+## Qui est où
+
+| Machine | Adresse | Rôle |
+|---|---|---|
+| rsyslog-s1 | `10.1.0.2` | collecte des logs, Grafana |
+| services-s1 | `10.1.0.34` | Loki, NetBox |
+| nginx-s2 | `10.2.0.2` | site web interne |
+| bastion-s2 | `10.2.0.34` | bastion SSH avec fail2ban |
+
+Les machines de service sont sur le LAN, les outils d'administration sur le LAN-ADMIN. Le bastion est le seul point d'entrée SSH vers l'administration.
+
+## Le tunnel sur un /30
+
+Les deux pfSense sont reliés par un tunnel OpenVPN site à site. Le pfSense du site 1 est serveur, celui du site 2 est client. Le tunnel utilise `10.255.0.0/30` : deux adresses utilisables, une par extrémité, et un préfixe `10.255.` qui ne se confond avec aucun des deux sites.
+
+## Ce que ça donne dans une règle
+
+Pour autoriser le bastion du site 2 à joindre l'administration du site 1, la règle tient en une ligne :
+
+```text
+source 10.2.0.34/32   destination 10.1.0.32/28   port 22
+```
+
+On met l'adresse du bastion seul, en /32. Si on écrivait `10.2.0.32/28` en source, toutes les machines du LAN-ADMIN du site 2 auraient le même accès, et pas seulement le bastion.
+
+NetBox, alimenté par Terraform, garde la trace de chaque adresse attribuée : quand on ajoute une VM, son adresse y apparaît sans qu'on ait à la saisir.

@@ -1,0 +1,39 @@
+export const meta = {
+  title: "Pointer avec un QR code qui expire au bout de 30 secondes",
+  summary: "Sur TMTT, j'ai écrit le pointage : un QR code jetable, et une règle qui devine seule s'il s'agit d'une arrivée ou d'un départ.",
+  date: "2026-11-30",
+  project: "tmtt",
+  tags: ["django", "sécurité", "tmtt"],
+};
+
+Sur TMTT, l'application de gestion d'équipes qu'on a construite à quatre pour Epitech, je me suis occupé du pointage. Un employé scanne un QR code en arrivant et en repartant, et l'application enregistre l'heure.
+
+## Un QR code qui expire
+
+Chaque QR code est un UUID enregistré en base avec une date d'expiration fixée à 30 secondes :
+
+```python
+code_id = str(uuid.uuid4())
+expires_at = now + timedelta(seconds=30)
+```
+
+Quand quelqu'un scanne, l'API vérifie que le code existe, qu'il est encore actif et qu'il n'a pas expiré. Une photo du QR envoyée à un collègue ne marche donc que pendant une demi-minute. Le code n'est pas lié à un employé : pendant ces 30 secondes, plusieurs personnes peuvent scanner le même. Les codes périmés sont supprimés par une méthode `cleanup_expired`. Cette expiration ne protège que si la génération elle-même est protégée, j'y reviens à la fin.
+
+## Arrivée ou départ, c'est l'heure qui décide
+
+Le scan ne demande pas à l'employé s'il arrive ou s'il part. Il regarde l'heure locale et ce qui existe déjà pour la journée.
+
+- Avant 17 h, s'il n'y a pas encore d'arrivée, le scan crée une arrivée. S'il y en a déjà une, il refuse.
+- Après 17 h, s'il y a une arrivée sans départ, il crée un départ. Sinon il renvoie une erreur claire : départ déjà fait, ou arrivée manquante.
+
+Une arrivée après 8 h 30 est marquée en retard (`is_late`). Les deux heures, 8 h 30 et 17 h, se règlent dans les settings Django au lieu d'être écrites en dur.
+
+## Pas de double pointage
+
+Le modèle `Ticket` porte une contrainte d'unicité sur l'utilisateur, la date et le statut, qui vaut `arrival` ou `departure`. Même si deux scans arrivent en même temps, la base refuse la deuxième arrivée du jour. Chaque scan réussi part aussi dans le journal de sécurité, avec l'utilisateur, l'action et l'heure.
+
+## Les limites que je vois aujourd'hui
+
+La règle des 17 h est simple, mais elle bloque deux cas réels. Quelqu'un qui part à midi ne peut pas pointer son départ, puisque avant 17 h le scan ne crée que des arrivées. Et quelqu'un qui arrive après 17 h, pour un horaire décalé ou de nuit, ne peut pas pointer d'arrivée du tout. Pour couvrir ces cas, il faudrait décider à partir de l'état de la journée : pas d'arrivée, on crée une arrivée ; une arrivée sans départ, on crée un départ, à toute heure.
+
+La route qui génère le QR code n'exige aucune connexion. Le scan, lui, demande d'être connecté, mais n'importe qui peut appeler la route de génération depuis chez lui et scanner le code obtenu. Pour fermer ce trou, il faudrait réserver la génération à un appareil de confiance, par exemple une tablette à l'entrée qui s'authentifie avec son propre jeton. Vérifier que le scan vient du réseau de l'entreprise aiderait aussi, mais quelqu'un connecté en VPN passerait quand même.

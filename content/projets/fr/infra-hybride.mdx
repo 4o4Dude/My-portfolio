@@ -1,0 +1,43 @@
+export const meta = {
+  title: "Infrastructure hybride sécurisée",
+  short: "Infra hybride",
+  summary: "Deux sites Proxmox reliés par un VPN site à site, déployés avec Terraform et configurés avec Ansible.",
+  year: "2026",
+  context: "Epitech, T-NSA-810",
+  stack: ["Proxmox VE", "pfSense", "OpenVPN", "Terraform", "Ansible", "NetBox", "Fluent Bit", "Loki", "Grafana", "Nginx"],
+  image: "/img/nsa.png",
+  imageAlt: "Schéma de l'infrastructure : deux sites Proxmox reliés par OpenVPN, avec les VM de chaque site",
+  order: 1,
+};
+
+## Le sujet
+
+On devait monter une infrastructure sur deux sites, chacun avec son hyperviseur Proxmox, et pouvoir la reconstruire à l'identique. Terraform crée les machines et Ansible les configure, sans intervention à la main.
+
+## L'architecture
+
+Chaque site a un pfSense à trois interfaces : WAN, LAN et LAN-ADMIN. Les deux pfSense sont reliés par un tunnel VPN site à site sur un /30 dédié.
+
+| Réseau | CIDR | Site |
+|---|---|---|
+| LAN site 1 | `10.1.0.0/27` | Site 1 |
+| LAN-ADMIN site 1 | `10.1.0.32/28` | Site 1 |
+| LAN site 2 | `10.2.0.0/27` | Site 2 |
+| LAN-ADMIN site 2 | `10.2.0.32/28` | Site 2 |
+| Tunnel | `10.255.0.0/30` | Inter-sites |
+
+Le site 1 porte la collecte et la supervision : un collecteur de logs avec Grafana, et une VM d'administration avec Loki et NetBox. Le site 2 porte un site web interne sous Nginx, joignable depuis le LAN uniquement, et un bastion SSH protégé par fail2ban.
+
+## Ce que fait l'automatisation
+
+- Terraform crée les VM sur chaque Proxmox avec le provider `bpg/proxmox`, et les déclare dans NetBox avec `e-breuninger/netbox`.
+- Ansible configure pfSense avec `pfsensible.core`, puis déploie Fluent Bit sur toutes les VM Linux pour envoyer les logs vers Loki.
+- Les secrets restent chiffrés avec `ansible-vault`.
+
+## Le suivi des adresses
+
+Terraform déclare chaque VM dans NetBox au moment où il la crée, avec son adresse. Le plan d'adressage reste donc à jour sans qu'on ait à le remplir.
+
+## Le schéma de départ
+
+On a dessiné ce premier schéma au lancement du projet, avant que l'architecture se stabilise. On y voit GitLab avec Terraform, Ansible et les scripts, les deux sites Proxmox et le lien OpenVPN. [Ouvrir le schéma de départ en grand](/img/nsa.png).
