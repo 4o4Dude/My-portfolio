@@ -116,6 +116,7 @@ ul, ol { list-style: none; }
   padding: var(--m); font-size: 17px; gap: 24px;
 }
 .bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: clamp(16px, 2vw, 32px); }
+.bar .mark-404 { color: #2f5bff; }
 .bar .mark { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
 .theme-btn {
   display: inline-grid; place-items: center; width: 40px; height: 40px; margin: -10px 0;

@@ -15,7 +15,7 @@ export default function Bar({ lang, current }: { lang: Locale; current?: string 
   return (
     <header className="bar">
       <Link className="mark" href={`/${lang}`}>
-        404Dude
+        <span className="mark-404">404</span>Dude
       </Link>
       <nav aria-label={d.nav.main}>
         <ul>
