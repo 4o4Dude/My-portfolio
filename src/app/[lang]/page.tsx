@@ -134,7 +134,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <tbody>
                   {d.ctf.items.map((name) => (
                     <tr key={name}>
-                      <th scope="row">{name}</th>
+                      <th scope="row">
+                        {name === "AWS Cloud Practitioner" ? (
+                          <a className="link" href={d.ctf.credly} target="_blank" rel="noreferrer" title={d.ctf.badge}>
+                            {name}
+                          </a>
+                        ) : (
+                          name
+                        )}
+                      </th>
                     </tr>
                   ))}
                 </tbody>

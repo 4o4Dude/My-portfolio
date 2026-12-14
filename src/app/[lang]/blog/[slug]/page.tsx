@@ -36,7 +36,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
     <>
       <Bar lang={lang} current={`/${lang}/blog`} />
       <main id="contenu">
-        <header className="page-head">
+        <header className="page-head post-head">
           <h1>{meta.title}</h1>
           <p className="summary">{meta.summary}</p>
           <p className="post-meta">
@@ -44,7 +44,7 @@ export default async function PostPage({ params }: PageProps<"/[lang]/blog/[slug
             {d.blog.minutes}
           </p>
         </header>
-        <article className="prose">
+        <article className="prose post-body">
           <Reveal>
             <Body />
           </Reveal>
