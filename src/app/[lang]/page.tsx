@@ -129,29 +129,43 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <h2 id="ctf-titre">{d.ctf.title}</h2>
           <div className="poster-grid">
             <div>
-              <table className="certs">
-                <caption className="sr">{d.ctf.caption}</caption>
-                <tbody>
-                  {d.ctf.items.map((name) => (
-                    <tr key={name}>
-                      <th scope="row">
-                        {name === "AWS Cloud Practitioner" ? (
-                          <a className="link" href={d.ctf.credly} target="_blank" rel="noreferrer" title={d.ctf.badge}>
-                            {name}
-                          </a>
-                        ) : (
-                          name
-                        )}
-                      </th>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="poster-text">{d.ctf.status}</p>
+              <h3>{d.ctf.certs}</h3>
+              <ul className="certs">
+                <li>
+                  <a className="link name" href={d.ctf.credly} target="_blank" rel="noreferrer" title={d.ctf.badge}>
+                    AWS Cloud Practitioner
+                  </a>
+                  <p>{d.ctf.passed}</p>
+                </li>
+                <li>
+                  <span className="name">HTB CJCA</span>
+                  <p>{d.ctf.inProgress}</p>
+                </li>
+              </ul>
+              <h3>{d.ctf.ctfs}</h3>
+              <ul className="certs">
+                <li>
+                  <span className="name">Christmas CTF 2026, BJ SEC</span>
+                  <p>
+                    <strong>{d.ctf.rank}</strong>, {d.ctf.teams}
+                  </p>
+                </li>
+                <li>
+                  <span className="name">HackerLab 2026 (HLB)</span>
+                  <p>
+                    {d.ctf.tookPart}{" "}
+                    <Link className="link" href={`/${lang}/blog/the-last-edit`}>{d.ctf.readPost}</Link>
+                  </p>
+                </li>
+              </ul>
             </div>
             <Reveal className="sub">
-              <div className="status">
+              <div>
+                <h3>{d.ctf.mine}</h3>
                 <p>{d.ctf.text}</p>
+                <p>
+                  <Link className="link" href={`/${lang}/projets/bellemouette`}>{d.ctf.seeProject}</Link>
+                </p>
               </div>
               <figure>
                 <div className="pair">

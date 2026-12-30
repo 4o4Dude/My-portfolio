@@ -238,14 +238,18 @@ ul, ol { list-style: none; }
 .poster { background: var(--night); color: var(--on-night); padding: 120px var(--m); margin-top: var(--gap); }
 .poster h2 { font-size: var(--t-h2); font-weight: 700; letter-spacing: -0.045em; line-height: 1; margin-bottom: 56px; }
 .poster .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.certs { width: 100%; border-collapse: collapse; }
-.certs tr { transition: transform var(--normal) var(--ease); }
-.certs tr:hover { transform: translateX(10px); }
-.certs th { text-align: left; font-size: clamp(36px, 4.6vw, 76px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; padding: 8px 0; }
+.poster h3 { font-size: clamp(32px, 3.6vw, 56px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 28px; }
+.certs { display: grid; gap: 24px; }
+.certs + h3 { margin-top: 72px; }
+.certs li { transition: transform var(--normal) var(--ease); }
+.certs li:hover { transform: translateX(10px); }
+.certs .name { font-size: clamp(25px, 2.8vw, 44px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.certs p { color: var(--soft-night); margin-top: 6px; }
+.certs strong { color: var(--on-night); font-weight: 700; }
 .poster-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 40px 56px; align-items: start; }
-.poster-text { margin-top: 40px; font-size: 20px; max-width: 44ch; }
-.poster .sub { display: flex; flex-direction: column-reverse; gap: 32px; }
+.poster .sub { display: grid; gap: 32px; }
 .poster .sub p { color: var(--soft-night); max-width: 56ch; }
+.poster .sub p + p { margin-top: 14px; color: var(--on-night); }
 .poster .sub img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .poster .drift img { filter: grayscale(1) brightness(1.35) contrast(1.05); }
 .poster .sub figcaption { color: var(--soft-night); font-size: var(--t-small); margin-top: 10px; }
@@ -408,8 +412,7 @@ ul, ol { list-style: none; }
   .projects h3 { grid-area: t; }
   .projects .desc { grid-area: d; }
   .projects .thumb { grid-area: i; }
-  .certs th { display: block; font-size: 10.4vw; }
-  .poster-grid { grid-template-columns: 1fr; }
+  .poster-grid { grid-template-columns: 1fr; gap: 72px; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .about-grid .facts { grid-template-columns: 1fr 1fr; }
   .timeline { grid-template-columns: 1fr; gap: 40px; }
